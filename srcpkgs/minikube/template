@@ -1,7 +1,7 @@
 # Template file for 'minikube'
 pkgname=minikube
-version=1.38.1
-revision=2
+version=1.39.0
+revision=1
 archs="x86_64* i686* aarch64*"
 build_style=go
 build_helper=qemu
@@ -10,16 +10,15 @@ go_import_path="k8s.io/minikube"
 go_package="./cmd/minikube"
 # integration/stress suites require a prebuilt minikube binary; run only unit tests
 make_check_target="./cmd/... ./pkg/..."
-hostmakedepends="go-bindata pkg-config"
+hostmakedepends="pkg-config"
 makedepends="libvirt-devel"
-depends="kubectl"
 short_desc="Tool to make it easy to run Kubernetes locally"
 maintainer="Orphaned <orphan@voidlinux.org>"
 license="Apache-2.0"
 homepage="https://github.com/kubernetes/minikube"
 changelog="https://raw.githubusercontent.com/kubernetes/minikube/master/CHANGELOG.md"
 distfiles="https://github.com/kubernetes/minikube/archive/v$version.tar.gz"
-checksum=f3401ff708235441d12ee47f5e8b5e7f55e7944585ae2a9bdb4b8cb629838f7c
+checksum=052b5b75f5a714a2d619be69bd9826083b42515d810cf1cac591ef0835be7fd9
 
 # TestGetUsername expects $USER, unset in the xbps-src build sandbox
 make_check_pre="env USER=xbps"
@@ -31,7 +30,7 @@ pre_build() {
 	iso_version=$(sed -n '/^ISO_VERSION/s/.*=\W*//p' Makefile)
 
 	go_ldflags+="
-	 -X k8s.io/minikube/pkg/version.version=${version}
+	 -X k8s.io/minikube/pkg/version.version=v${version}
 	 -X k8s.io/minikube/pkg/version.isoVersion=${iso_version}
 	 -X k8s.io/minikube/pkg/version.storageProvisionerVersion=${storage_provisioner_tag}
 	"
