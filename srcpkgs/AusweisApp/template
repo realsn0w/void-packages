@@ -1,5 +1,5 @@
-# Template file for 'AusweisApp2'
-pkgname=AusweisApp2
+# Template file for 'AusweisApp'
+pkgname=AusweisApp
 version=2.6.3
 revision=1
 build_style=cmake
@@ -14,3 +14,9 @@ license="EUPL-1.2"
 homepage="https://www.ausweisapp.bund.de"
 distfiles="https://github.com/Governikus/AusweisApp/releases/download/${version}/AusweisApp-${version}.tar.gz"
 checksum=87a9a0546ee82aac2d21efa62eb5d42dd1538e93bf748d7ae230f590d528bde8
+
+AusweisApp2_package() {
+	depends="${sourcepkg}>=${version}_${revision}"
+	short_desc+=" (transitional dummy package)"
+	metapackage=yes
+}
